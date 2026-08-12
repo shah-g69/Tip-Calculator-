@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tip Calculator - PKR</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 150px;
+            background: linear-gradient(135deg, #84e4ac, #0d5c2e);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgb(149, 216, 182);
+            max-width: 400px;
+            max-height: max-content;
+            margin: 10px auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #1a8c4a;
+            margin-top: 0;
+        }
+
+        label {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #161616
+            text-decoration: wavy;
+        }
+
+        input {
+            padding: 10px;
+            border: 2px solid #113a23;
+            border-radius: 5px;
+            font-size: 18px;
+            width: 80%;
+            margin: 5px 0;
+        }
+
+        button {
+            background-color: #1a8c4a;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+
+        button:hover {
+            background-color: #0d5c2e;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a8c4a;
+        }
+
+        #result div {
+            padding: 10px;
+            margin: 5px;
+            background: #e8f5e9;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Tip Calculator (PKR)</h1>
+        
+        <label>Bill Amount (Rs):</label>
+        <input type="number" id="billAmount" placeholder="Enter bill amount in PKR" step="0.01">
+        
+        <label>Tip Percentage (%):</label>
+        <input type="number" id="tipPercentage" placeholder="Enter tip %" value="15" step="0.1">
+        
+        <button onclick="calculateTip()">Calculate Tip</button>
+        
+        <div id="result">
+            <div>Tip Amount: <span id="tipAmount">Rs 0.00</span></div>
+            <div>Total Bill: <span id="totalBill">Rs 0.00</span></div>
+        </div>
+    </div>
+
+    <script>
+        function calculateTip() {
+            const bill = Number(document.getElementById('billAmount').value);
+            const tipPercent = Number(document.getElementById('tipPercentage').value);
+            
+            if (bill <= 0 || isNaN(bill)) {
+                alert("Please enter a valid bill amount.");
+                return;
+            }
+            
+            if (tipPercent < 0 || isNaN(tipPercent)) {
+                alert("Please enter a valid tip percentage.");
+                return;
+            }
+            
+            const tip = bill * (tipPercent / 100);
+            const total = bill + tip;
+            
+            document.getElementById('tipAmount').textContent = 'Rs ' + tip.toFixed(2);
+            document.getElementById('totalBill').textContent = 'Rs ' + total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
